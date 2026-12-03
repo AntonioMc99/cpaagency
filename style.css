@@ -182,16 +182,29 @@ p { margin: 0 0 1rem; color: var(--text-dim); }
   display: flex;
   align-items: center;
   border-bottom: 1px solid transparent;
-  transition: background 0.4s var(--ease), border-color 0.4s var(--ease), height 0.4s var(--ease);
+  transition: border-color 0.4s var(--ease);
 }
 
-.site-header.is-solid,
-.site-header.is-open {
+/* The blurred background lives on a pseudo-element: backdrop-filter on the
+   header itself would make it the containing block for the fixed mobile menu,
+   collapsing the menu to the header's height. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(10, 10, 10, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom-color: var(--line);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
 }
+
+.site-header.is-solid,
+.site-header.is-open { border-bottom-color: var(--line); }
+
+.site-header.is-solid::before,
+.site-header.is-open::before { opacity: 1; }
 
 .header-inner {
   display: flex;
@@ -292,7 +305,13 @@ p { margin: 0 0 1rem; color: var(--text-dim); }
 .mobile-menu a[aria-current="page"] { color: var(--gold-light); }
 .mobile-menu .btn { margin-top: 1.8rem; }
 .mobile-menu .mobile-contact { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); }
-.mobile-menu .mobile-contact a { color: var(--text); }
+.mobile-menu .mobile-contact a {
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: inherit;
+  padding: 0;
+  border: 0;
+}
 
 body.menu-open { overflow: hidden; }
 
