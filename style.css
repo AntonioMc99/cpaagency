@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 /* =====================================
    GLOBAL / ROOT
    ===================================== */
@@ -26,7 +28,7 @@ html, body {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   background: var(--navy);
   color: var(--white);
   line-height: 1.6;
@@ -361,10 +363,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .hero {
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.09) 0%, transparent 55%),
-    radial-gradient(ellipse at 75% 20%, rgba(201,168,76,0.05) 0%, transparent 50%),
-    var(--navy);
+  background: var(--navy);
   display: flex;
   align-items: center;
   padding: 7rem 1.5rem 5rem;
@@ -378,26 +377,55 @@ img { max-width: 100%; height: auto; display: block; }
   bottom: 0; left: 0; right: 0;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  z-index: 2;
 }
+
+/* Video hero */
+.hero-video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(13,13,13,0.9) 40%, rgba(13,13,13,0.45) 100%),
+    linear-gradient(to top, rgba(13,13,13,0.95) 0%, rgba(13,13,13,0.3) 50%, transparent 72%);
+  pointer-events: none;
+}
+.hero > .wrap { position: relative; z-index: 2; }
 
 .hero-inner {
   max-width: 780px;
 }
 
 .hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  background: rgba(201,168,76,0.1);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.4rem 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  flex-shrink: 0;
 }
 
 .hero h1 {
@@ -464,6 +492,10 @@ img { max-width: 100%; height: auto; display: block; }
   margin-top: 3rem;
 }
 
+.services-grid--4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .service-card {
   background: var(--navy-light);
   border: 1px solid var(--border);
@@ -483,13 +515,24 @@ img { max-width: 100%; height: auto; display: block; }
   transition: height 0.4s ease;
 }
 
-.service-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 12px 35px rgba(0,0,0,0.4); }
+.service-card:hover { transform: translateY(-5px); border-color: rgba(201,168,76,0.55); box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 20px rgba(201,168,76,0.08); }
 .service-card:hover::before { height: 100%; }
 
 .service-icon {
   font-size: 2.4rem;
   margin-bottom: 1.2rem;
   display: block;
+}
+
+.service-num {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+  opacity: 0.55;
+  display: block;
+  margin-bottom: 0.9rem;
+  text-transform: uppercase;
 }
 
 .service-card h3 {
@@ -1134,6 +1177,61 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* =====================================
+   WHY STRIP
+   ===================================== */
+
+.why-strip {
+  background: var(--navy);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.why-strip-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-item {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  transition: background 0.3s;
+}
+.why-item:last-child { border-right: none; }
+.why-item:hover { background: rgba(201,168,76,0.03); }
+
+.why-num {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.why-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.65rem;
+}
+
+.why-desc {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.65;
+  max-width: 220px;
+  margin-inline: auto;
+}
+
+/* =====================================
    FOOTER
    ===================================== */
 
@@ -1224,6 +1322,10 @@ img { max-width: 100%; height: auto; display: block; }
    RESPONSIVE
    ===================================== */
 
+@media (max-width: 1024px) {
+  .services-grid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 900px) {
   .about-intro { grid-template-columns: 1fr; }
   .contact-layout { grid-template-columns: 1fr; }
@@ -1241,6 +1343,11 @@ img { max-width: 100%; height: auto; display: block; }
   .hero-stats { gap: 1.5rem; }
 
   .services-grid { grid-template-columns: 1fr; }
+  .services-grid--4 { grid-template-columns: 1fr; }
+
+  .why-strip-inner { grid-template-columns: 1fr; }
+  .why-item { border-right: none; border-bottom: 1px solid var(--border); padding: 1.75rem 1.5rem; }
+  .why-item:last-child { border-bottom: none; }
 
   .form-row { grid-template-columns: 1fr; }
 
