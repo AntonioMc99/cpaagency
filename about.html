@@ -22,46 +22,25 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="wrap">
-      <div class="topbar-links">
-        <a href="tel:2143779391">📞 214-377-9391</a>
-        <a href="mailto:Info@cprotectionagency.com">✉ Info@cprotectionagency.com</a>
-      </div>
-      <span class="topbar-badge">TxDPS Licensed · C28514701</span>
-    </div>
-  </div>
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-brand" aria-label="CPA Home">
+      <img src="images/cpalogo2.jpeg" alt="Certified Protection Agency" class="nav-logo-img" />
+    </a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="index.html" class="brand">
-        <img src="images/cpalogo2.jpeg" alt="Certified Protection Agency Logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">Certified Protection Agency</span>
-          <span class="brand-tag">Where We're Classy &amp; Affordable</span>
-        </div>
-      </a>
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" class="active">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="apply.html">Apply</a></li>
-          <li><a href="contact.html" class="btn-primary" style="padding:0.55rem 1.4rem;font-size:0.9rem;">Become a Client</a></li>
-        </ul>
-      </nav>
-      <button id="menu-toggle" class="hamburger" aria-label="Toggle menu">☰</button>
-    </div>
-    <nav id="mobile-menu" class="mobile-menu hidden">
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="apply.html">Apply</a>
-      <a href="contact.html" style="color:var(--gold);font-weight:700;">Become a Client →</a>
-    </nav>
-  </header>
+  <!-- MENU OVERLAY -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <a href="index.html" class="ov-link">Home</a>
+    <a href="about.html" class="ov-link active">About</a>
+    <a href="contact.html" class="ov-link">Contact</a>
+    <a href="apply.html" class="ov-link">Apply</a>
+    <a href="contact.html" class="ov-cta">Get a Quote</a>
+    <div class="ov-info">214-377-9391<br>Info@cprotectionagency.com</div>
+  </div>
 
   <!-- PAGE HERO -->
   <div class="page-hero">

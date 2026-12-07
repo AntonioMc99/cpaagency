@@ -7,7 +7,6 @@
   <meta name="description" content="Certified Protection Agency — Executive protection, personal escorts, airport transport, and private security services in the Dallas Fort Worth area. Prompt &amp; Reliable." />
   <link rel="icon" href="images/cpalogo2.jpeg" type="image/jpeg" />
   <link rel="apple-touch-icon" href="images/cpalogo2.jpeg" />
-  <!-- Open Graph / Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Certified Protection Agency" />
   <meta property="og:url" content="https://cprotectionagency.com/" />
@@ -22,152 +21,143 @@
 </head>
 <body>
 
-  <!-- TOPBAR -->
-  <div class="topbar">
-    <div class="wrap">
-      <div class="topbar-links">
-        <a href="tel:2143779391">214-377-9391</a>
-        <a href="mailto:Info@cprotectionagency.com">Info@cprotectionagency.com</a>
-      </div>
-      <span class="topbar-badge">TxDPS Licensed · C28514701</span>
-    </div>
-  </div>
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-brand" aria-label="CPA Home">
+      <img src="images/cpalogo2.jpeg" alt="Certified Protection Agency" class="nav-logo-img" />
+    </a>
+    <button class="ham" id="ham" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a href="index.html" class="brand">
-        <img src="images/cpalogo2.jpeg" alt="Certified Protection Agency Logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-name">Certified Protection Agency</span>
-          <span class="brand-tag">Where We're Classy &amp; Affordable</span>
-        </div>
-      </a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <ul>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="apply.html">Apply</a></li>
-          <li><a href="contact.html" class="btn-primary" style="padding:0.55rem 1.4rem;font-size:0.9rem;">Get a Quote</a></li>
-        </ul>
-      </nav>
-      <button id="menu-toggle" class="hamburger" aria-label="Toggle menu">☰</button>
-    </div>
-    <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Mobile navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="apply.html">Apply</a>
-      <a href="contact.html" style="color:var(--gold);font-weight:700;">Get a Quote →</a>
-    </nav>
-  </header>
+  <!-- MENU OVERLAY -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <a href="index.html" class="ov-link active">Home</a>
+    <a href="about.html" class="ov-link">About</a>
+    <a href="contact.html" class="ov-link">Contact</a>
+    <a href="apply.html" class="ov-link">Apply</a>
+    <a href="contact.html" class="ov-cta">Get a Quote</a>
+    <div class="ov-info">214-377-9391<br>Info@cprotectionagency.com</div>
+  </div>
 
   <!-- HERO -->
   <section class="hero">
 
-    <!-- Background video — place hero.mp4, hero.webm, poster.jpg in assets/video/ -->
-    <div class="hero-video-bg">
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="assets/video/poster.jpg"
-        aria-hidden="true"
-      >
+    <div class="vid-wrap">
+      <video autoplay muted loop playsinline poster="assets/video/poster.jpg" aria-hidden="true">
         <source src="assets/video/hero.webm" type="video/webm" />
         <source src="assets/video/hero.mp4" type="video/mp4" />
       </video>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-frame" aria-hidden="true"></div>
 
-    <div class="wrap">
-      <div class="hero-inner">
-        <p class="hero-eyebrow">Executive Protection · Dallas Fort Worth</p>
-        <h1>
-          Your Safety.<br>
-          <span class="highlight">Our Priority.</span>
-        </h1>
-        <p class="hero-sub">
-          Classy, affordable, and always reliable — serving families, businesses,
-          and communities across the DFW area.
-        </p>
-        <div class="hero-actions">
-          <a href="contact.html" class="btn-primary">Get a Quote</a>
-          <a href="about.html" class="btn-outline">Learn About CPA</a>
-        </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Executive Protection · Dallas Fort Worth</p>
+      <h1 class="hero-title">Certified<br>Protection<br>Agency</h1>
+      <p class="hero-sub">Classy, affordable, and always reliable — serving families, businesses, and communities across the DFW area.</p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn-gold">Get a Quote</a>
+        <a href="about.html" class="btn-text">Learn About CPA <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
+    <div class="hero-license">TxDPS Licensed · C28514701</div>
   </section>
 
   <!-- SERVICES -->
-  <section class="section section--alt" id="services">
-    <div class="section-inner">
-      <div class="section-label">What We Do</div>
-      <h2 class="section-title">Our <span>Services</span></h2>
-      <div class="divider"></div>
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="sec-top">
+        <div>
+          <div class="eyebrow">What We Do</div>
+          <div class="sec-h">Services</div>
+        </div>
+        <p class="sec-desc">From personal escorts to full executive details — trained agents ready to serve across DFW.</p>
+      </div>
 
-      <div class="services-grid services-grid--4">
+      <div class="svc-grid">
 
-        <div class="service-card">
-          <span class="service-num">01</span>
-          <h3>Personal Escorts</h3>
-          <p>Safe, professional escort services for loved ones, children, and more — anywhere in DFW.</p>
+        <div class="svc-card">
+          <span class="svc-num">01</span>
+          <div class="svc-label">Personal Escorts</div>
+          <div class="svc-name">Personal<br>Escorts</div>
+          <p class="svc-text">Safe, professional escort services for loved ones, children, dates, and more. Wherever they need to go — we get them there.</p>
+          <a href="contact.html" class="btn-ol">Inquire</a>
         </div>
 
-        <div class="service-card">
-          <span class="service-num">02</span>
-          <h3>Airport Transport</h3>
-          <p>Cleared for public and private airports, with Executive Courtesy Lifts and in-state private aviation.</p>
+        <div class="svc-card">
+          <span class="svc-num">02</span>
+          <div class="svc-label">Airport Transportation</div>
+          <div class="svc-name">Airport<br>Transport</div>
+          <p class="svc-text">Cleared for private and public airports. Executive Courtesy Lifts — parents ride FREE. Certified Executive Private Pilot for in-state flights.</p>
+          <a href="contact.html" class="btn-ol">Inquire</a>
         </div>
 
-        <div class="service-card">
-          <span class="service-num">03</span>
-          <h3>Executive Protection</h3>
-          <p>Custom agent teams from 1 to 100, handling door-opening, area clearing, and full protective details.</p>
+        <div class="svc-card">
+          <span class="svc-num">03</span>
+          <div class="svc-label">Private Details</div>
+          <div class="svc-name">Executive<br>Protection</div>
+          <p class="svc-text">Custom teams from 1 to 100 agents. Door opening, area clearing, full freedom to operate on your terms with complete discretion.</p>
+          <a href="contact.html" class="btn-ol">Inquire</a>
         </div>
 
-        <div class="service-card">
-          <span class="service-num">04</span>
-          <h3>Security Guards</h3>
-          <p>Unarmed, armed, and PPO officers for businesses, families, and community events across DFW.</p>
+        <div class="svc-card">
+          <span class="svc-num">04</span>
+          <div class="svc-label">Bodyguard Services</div>
+          <div class="svc-name">Bodyguards</div>
+          <p class="svc-text">Professional at all times. Maintaining strong situational awareness at all events — keeping you secure without drawing attention.</p>
+          <a href="contact.html" class="btn-ol">Inquire</a>
+        </div>
+
+        <div class="svc-card svc-wide">
+          <span class="svc-num">05</span>
+          <div class="svc-label">Security Guards</div>
+          <div class="svc-name">Security<br>Guards</div>
+          <p class="svc-text">Unarmed, armed, and PPO officers for businesses, events, and families. Flexible coverage that fits your needs and budget.</p>
+          <a href="contact.html" class="btn-ol">Inquire</a>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- WHY CPA -->
-  <section class="why-strip" aria-label="Why choose CPA">
-    <div class="why-strip-inner">
-      <div class="why-item">
-        <span class="why-num">TxDPS</span>
-        <span class="why-label">State Licensed</span>
-        <p class="why-desc">Every agent certified by the Texas DPS Private Security Board.</p>
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <span class="trust-num">TxDPS</span>
+        <span class="trust-lbl">State Licensed</span>
       </div>
-      <div class="why-item">
-        <span class="why-num">PPO</span>
-        <span class="why-label">Certified Officers</span>
-        <p class="why-desc">Trained in firearms, evasive driving, and situational awareness.</p>
+      <div class="trust-item">
+        <span class="trust-num">PPO</span>
+        <span class="trust-lbl">Certified Agents</span>
       </div>
-      <div class="why-item">
-        <span class="why-num">24/7</span>
-        <span class="why-label">Always Available</span>
-        <p class="why-desc">Day, night, or early morning — whenever you need us.</p>
+      <div class="trust-item">
+        <span class="trust-num">24/7</span>
+        <span class="trust-lbl">Always Available</span>
       </div>
-    </div>
-  </section>
-
-  <!-- CTA BANNER -->
-  <div class="cta-banner">
-    <div class="section-inner">
-      <h2>Ready to Experience the CPA Difference?</h2>
-      <p>Contact us today and get where you need to go — safely, comfortably, and on time.</p>
-      <a href="contact.html" class="btn-primary">Contact Us Today</a>
+      <div class="trust-item">
+        <span class="trust-num">DFW</span>
+        <span class="trust-lbl">Service Area</span>
+      </div>
     </div>
   </div>
+
+  <!-- CTA -->
+  <section class="cta-sec">
+    <div class="cta-inner">
+      <div class="eyebrow" style="text-align:center;margin-bottom:0.75rem;">Get in Touch</div>
+      <h2 class="cta-h">Ready to Work<br>With CPA?</h2>
+      <p class="cta-desc">Call us or send a message — we're available whenever you need us. All inquiries are handled with complete discretion.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-gold">Contact Us Today</a>
+        <a href="tel:2143779391" class="btn-ol" style="padding:.85rem 1.8rem;">214-377-9391</a>
+      </div>
+      <div class="contact-meta">8204 Elmbrook Dr, Ste. 320 · Dallas TX 75247 · TxDPS Licensed · C28514701</div>
+    </div>
+  </section>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -190,7 +180,6 @@
             <li><a href="about.html">About CPA</a></li>
             <li><a href="contact.html">Contact Us</a></li>
             <li><a href="apply.html">Apply Now</a></li>
-            <li><a href="contact.html">Become a Client</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -211,7 +200,6 @@
   </footer>
 
   <script src="script.js"></script>
-  <!-- Vercel Analytics -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

@@ -1,23 +1,51 @@
-// Mobile menu toggle
-const toggle = document.getElementById('menu-toggle');
-const mobileMenu = document.getElementById('mobile-menu');
+// ---- OVERLAY MENU ----
+const ham = document.getElementById('ham');
+const overlay = document.getElementById('overlay');
+let menuOpen = false;
 
-if (toggle && mobileMenu) {
-  toggle.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-    toggle.textContent = mobileMenu.classList.contains('hidden') ? '☰' : '✕';
+function closeMenu() {
+  menuOpen = false;
+  if (ham) {
+    ham.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+  }
+  if (overlay) {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+  }
+  document.body.style.overflow = '';
+}
+
+if (ham && overlay) {
+  ham.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    ham.classList.toggle('open', menuOpen);
+    overlay.classList.toggle('open', menuOpen);
+    ham.setAttribute('aria-expanded', String(menuOpen));
+    overlay.setAttribute('aria-hidden', String(!menuOpen));
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.ov-link, .ov-cta').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuOpen) closeMenu();
   });
 }
 
-// Close mobile menu on link click
-document.querySelectorAll('.mobile-menu a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-    toggle.textContent = '☰';
-  });
-});
+// ---- STICKY NAV BACKGROUND ----
+const siteNav = document.querySelector('.site-nav');
+if (siteNav) {
+  window.addEventListener('scroll', () => {
+    siteNav.style.background = window.scrollY > 60
+      ? 'rgba(13,13,13,0.95)'
+      : 'rgba(13,13,13,0.6)';
+  }, { passive: true });
+}
 
-// Contact form — submit via FormSubmit AJAX
+// ---- CONTACT FORM ----
 const form = document.getElementById('contact-form');
 const confirmation = document.getElementById('form-confirmation');
 
@@ -42,52 +70,4 @@ if (form && confirmation) {
       // silently fail — user can email directly
     }
   });
-}
-
-// Reviews Carousel
-const track = document.getElementById('review-track');
-const dotsWrap = document.getElementById('review-dots');
-
-if (track) {
-  const slides = track.querySelectorAll('.review-slide');
-  const total = slides.length;
-  let current = 0;
-  let autoTimer;
-
-  // Build dots
-  slides.forEach((_, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'review-dot' + (i === 0 ? ' active' : '');
-    dot.setAttribute('aria-label', `Review ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(dot);
-  });
-
-  function goTo(index) {
-    current = (index + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dotsWrap.querySelectorAll('.review-dot').forEach((d, i) =>
-      d.classList.toggle('active', i === current)
-    );
-  }
-
-  document.querySelector('.review-prev')?.addEventListener('click', () => { goTo(current - 1); resetTimer(); });
-  document.querySelector('.review-next')?.addEventListener('click', () => { goTo(current + 1); resetTimer(); });
-
-  function resetTimer() {
-    clearInterval(autoTimer);
-    autoTimer = setInterval(() => goTo(current + 1), 5000);
-  }
-
-  resetTimer();
-}
-
-// Sticky header shadow on scroll
-const header = document.querySelector('.site-header');
-if (header) {
-  window.addEventListener('scroll', () => {
-    header.style.boxShadow = window.scrollY > 10
-      ? '0 2px 20px rgba(0,0,0,0.5)'
-      : 'none';
-  }, { passive: true });
 }
