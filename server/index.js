@@ -12,8 +12,9 @@ const TO_EMAIL = 'Info@cprotectionagency.com';
 const ALLOWED_ORIGINS = [
   'https://cprotectionagency.com',
   'https://www.cprotectionagency.com',
-  /\.vercel\.app$/,          // allow any Vercel preview URL
-  'http://localhost:5500',   // VS Code Live Server
+  /\.vercel\.app$/,
+  /\.onrender\.com$/,
+  'http://localhost:5500',
   'http://localhost:3000',
   'http://127.0.0.1:5500',
 ];
