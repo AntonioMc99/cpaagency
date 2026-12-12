@@ -35,13 +35,18 @@ if (ham && overlay) {
   });
 }
 
+// ── SERVER URL — swap to your Render URL after deploy ────────────────────────
+const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+  ? 'http://localhost:3000'
+  : 'https://cpa-server.onrender.com'; // <-- update this after Render deploy
+
 // ---- STICKY NAV BACKGROUND ----
 const siteNav = document.querySelector('.site-nav');
 if (siteNav) {
   window.addEventListener('scroll', () => {
     siteNav.style.background = window.scrollY > 60
-      ? 'rgba(13,13,13,0.95)'
-      : 'rgba(13,13,13,0.6)';
+      ? 'rgba(8,15,30,0.97)'
+      : 'rgba(8,15,30,0.88)';
   }, { passive: true });
 }
 
@@ -52,22 +57,30 @@ const confirmation = document.getElementById('form-confirmation');
 if (form && confirmation) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const data = new FormData(form);
-    data.append('_subject', 'New Contact Form Submission - CPA');
-    data.append('botcheck', '');
+    const btn = form.querySelector('[type="submit"]');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    const body = Object.fromEntries(new FormData(form));
+
     try {
-      data.append('access_key', '698c0dcb-f590-41e3-b76c-7046c2ed6ef6');
-      const res = await fetch('https://api.web3forms.com/submit', {
+      const res = await fetch(`${API}/contact`, {
         method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
       });
-      if (res.ok) {
+      const json = await res.json();
+      if (res.ok && json.ok) {
         confirmation.classList.remove('hidden');
         form.reset();
+      } else {
+        alert(json.error || 'Something went wrong. Please email Info@cprotectionagency.com directly.');
       }
-    } catch (_) {
-      // silently fail — user can email directly
+    } catch {
+      alert('Network error. Please email Info@cprotectionagency.com directly.');
+    } finally {
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
     }
   });
 }

@@ -286,9 +286,6 @@
     </div>
 
     <form id="app-form" autocomplete="off" novalidate>
-      <input type="hidden" name="access_key" value="698c0dcb-f590-41e3-b76c-7046c2ed6ef6" />
-      <input type="hidden" name="subject" value="New CPA Employee Application" />
-      <input type="hidden" name="from_name" value="CPA Careers" />
       <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
       <!-- ── STEP 1: Contact Information ── -->
@@ -889,14 +886,20 @@
       btnNext.textContent = 'Submitting…';
       btnNext.disabled = true;
 
-      const data = new FormData(document.getElementById('app-form'));
+      const API = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? 'http://localhost:3000'
+        : 'https://cpa-server.onrender.com'; // <-- update after Render deploy
+
+      const body = Object.fromEntries(new FormData(document.getElementById('app-form')));
+
       try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(`${API}/apply`, {
           method: 'POST',
-          body: data,
-          headers: { 'Accept': 'application/json' }
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
         });
-        if (res.ok) {
+        const json = await res.json();
+        if (res.ok && json.ok) {
           document.getElementById('app-form').style.display = 'none';
           document.getElementById('step-header').style.display = 'none';
           document.querySelector('.step-nav').style.display = 'none';
@@ -904,7 +907,7 @@
         } else {
           btnNext.textContent = 'Submit Application';
           btnNext.disabled = false;
-          alert('Something went wrong. Please try again or email Info@cprotectionagency.com directly.');
+          alert(json.error || 'Something went wrong. Please email Info@cprotectionagency.com directly.');
         }
       } catch {
         btnNext.textContent = 'Submit Application';
