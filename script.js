@@ -54,7 +54,7 @@ if (form && confirmation) {
     e.preventDefault();
     const data = new FormData(form);
     data.append('_subject', 'New Contact Form Submission - CPA');
-    data.append('_captcha', 'false');
+    data.append('botcheck', '');
     try {
       data.append('access_key', '698c0dcb-f590-41e3-b76c-7046c2ed6ef6');
       const res = await fetch('https://api.web3forms.com/submit', {
