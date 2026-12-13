@@ -7,9 +7,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --navy:       #080f1e;
-  --navy-mid:   #0d1628;
-  --navy-light: #132035;
+  --navy:       #09090f;
+  --navy-mid:   #0d0d16;
+  --navy-light: #12121e;
   --gold:       #c9a84c;
   --gold-light: #e0c060;
   --gold-pale:  #f0dfa0;
@@ -1378,7 +1378,7 @@ img { max-width: 100%; height: auto; display: block; }
   justify-content: space-between;
   padding: 0 2rem;
   height: 72px;
-  background: rgba(8,15,30,0.88);
+  background: rgba(9,9,15,0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(201,168,76,0.12);
