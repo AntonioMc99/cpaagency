@@ -1423,10 +1423,11 @@ img { max-width: 100%; height: auto; display: block; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.4rem;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  white-space: nowrap;
 }
 .nav-link {
   font-size: 0.72rem;
@@ -1835,11 +1836,11 @@ img { max-width: 100%; height: auto; display: block; }
   .svc-grid { grid-template-columns: repeat(2, 1fr); }
   .svc-wide { grid-column: auto; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav-links, .nav-phone-block, .nav-cta { display: none; }
   .ham { display: flex; }
 }
-@media (min-width: 901px) {
+@media (min-width: 1081px) {
   .ham { display: none; }
 }
 @media (max-width: 768px) {
