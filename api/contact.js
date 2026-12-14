@@ -1,67 +1,40 @@
-const { Resend } = require('resend');
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-const TO_EMAIL = 'Info@cprotectionagency.com';
-
-function clean(v) {
-  if (v == null) return '';
-  return String(v).replace(/[<>"]/g, '').trim().slice(0, 2000);
-}
-
-function row(label, value) {
-  const v = clean(value);
-  if (!v) return '';
-  return `<tr><td style="padding:6px 12px 6px 0;color:#888;font-size:13px;white-space:nowrap;vertical-align:top">${label}</td><td style="padding:6px 0;font-size:13px;color:#f0f0f0">${v}</td></tr>`;
-}
-
 module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
+  if (req.method !== 'POST') return res.status(405).end();
 
   const { botcheck, name, email, phone, service, subject, message } = req.body || {};
-
   if (botcheck) return res.json({ ok: true });
+  if (!name || !email || !message) return res.status(400).json({ error: 'Name, email, and message are required.' });
 
-  if (!name || !email || !message) {
-    return res.status(400).json({ error: 'Name, email, and message are required.' });
+  function row(label, value) {
+    if (!value) return '';
+    const v = String(value).replace(/[<>"]/g, '').trim();
+    return `<tr><td style="padding:6px 12px 6px 0;color:#888;font-size:13px;vertical-align:top">${label}</td><td style="padding:6px 0;font-size:13px;color:#f0f0f0">${v}</td></tr>`;
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return res.status(400).json({ error: 'Please enter a valid email address.' });
-  }
 
-  const html = `<!DOCTYPE html><html><body style="background:#0a0e1a;font-family:sans-serif;padding:32px">
-<div style="max-width:600px;margin:0 auto;background:#0d1628;border:1px solid rgba(201,168,76,0.2);border-radius:8px;overflow:hidden">
-  <div style="background:#080f1e;padding:24px 32px;border-bottom:2px solid #c9a84c">
-    <span style="color:#f0f0f0;font-size:16px;font-weight:700">Certified Protection Agency</span>
-  </div>
-  <div style="padding:28px 32px">
-    <h2 style="color:#c9a84c;margin:0 0 20px;font-size:20px">New Contact Form Submission</h2>
-    <table style="width:100%;border-collapse:collapse">
-      ${row('Name', name)}
-      ${row('Email', email)}
-      ${row('Phone', phone)}
-      ${row('Service', service)}
-      ${row('Subject', subject)}
-      ${row('Message', message)}
-    </table>
-  </div>
-  <div style="padding:16px 32px;border-top:1px solid rgba(201,168,76,0.1);font-size:11px;color:#555">
-    Sent from cprotectionagency.com
-  </div>
-</div></body></html>`;
+  const html = `<div style="background:#0a0e1a;padding:32px;font-family:sans-serif">
+<div style="max-width:580px;margin:0 auto;background:#0d1628;border:1px solid rgba(201,168,76,0.25);border-radius:8px;overflow:hidden">
+<div style="background:#080f1e;padding:20px 28px;border-bottom:2px solid #c9a84c">
+<strong style="color:#f0f0f0;font-size:15px">Certified Protection Agency — New Contact</strong></div>
+<div style="padding:24px 28px"><table style="width:100%;border-collapse:collapse">
+${row('Name', name)}${row('Email', email)}${row('Phone', phone)}${row('Service', service)}${row('Subject', subject)}${row('Message', message)}
+</table></div></div></div>`;
 
-  try {
-    await resend.emails.send({
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
       from: 'CPA Website <noreply@cprotectionagency.com>',
-      to: TO_EMAIL,
-      replyTo: clean(email),
-      subject: `Contact: ${clean(name)} — ${clean(subject) || 'New Inquiry'}`,
+      to: 'Info@cprotectionagency.com',
+      reply_to: email,
+      subject: `Contact: ${String(name).slice(0,80)} — ${String(subject || 'New Inquiry').slice(0,80)}`,
       html,
-    });
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error('Contact send error:', err.message);
+    }),
+  });
+
+  if (!r.ok) {
+    const err = await r.text();
+    console.error('Resend error:', err);
     return res.status(500).json({ error: 'Failed to send. Please email Info@cprotectionagency.com directly.' });
   }
+  return res.json({ ok: true });
 };

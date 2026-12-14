@@ -1,8 +1,3 @@
-const { Resend } = require('resend');
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-const TO_EMAIL = 'Info@cprotectionagency.com';
-
 function clean(v) {
   if (v == null) return '';
   return String(v).replace(/[<>"]/g, '').trim().slice(0, 2000);
@@ -94,17 +89,22 @@ module.exports = async function handler(req, res) {
   <div style="padding:16px 32px;border-top:1px solid rgba(201,168,76,0.1);font-size:11px;color:#555">Sent from cprotectionagency.com</div>
 </div></body></html>`;
 
-  try {
-    await resend.emails.send({
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
       from: 'CPA Careers <noreply@cprotectionagency.com>',
-      to: TO_EMAIL,
-      replyTo: clean(data.email),
+      to: 'Info@cprotectionagency.com',
+      reply_to: clean(data.email),
       subject: `Application: ${clean(data.first_name)} ${clean(data.last_name)} — ${clean(data.desired_position) || 'Position'}`,
       html,
-    });
-    return res.json({ ok: true });
-  } catch (err) {
-    console.error('Apply send error:', err.message);
+    }),
+  });
+
+  if (!r.ok) {
+    const err = await r.text();
+    console.error('Apply send error:', err);
     return res.status(500).json({ error: 'Failed to submit. Please email Info@cprotectionagency.com directly.' });
   }
+  return res.json({ ok: true });
 };
