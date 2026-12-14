@@ -45,14 +45,28 @@ const siteNav = document.querySelector('.site-nav');
 if (siteNav) {
   window.addEventListener('scroll', () => {
     siteNav.style.background = window.scrollY > 60
-      ? 'rgba(8,15,30,0.97)'
-      : 'rgba(8,15,30,0.88)';
+      ? 'rgba(9,9,15,0.98)'
+      : 'rgba(9,9,15,0.92)';
   }, { passive: true });
 }
 
 // ---- CONTACT FORM ----
 const form = document.getElementById('contact-form');
 const confirmation = document.getElementById('form-confirmation');
+
+async function fetchWithRetry(url, options, retries = 2) {
+  for (let i = 0; i <= retries; i++) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 90000);
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timer);
+      return res;
+    } catch (err) {
+      if (i === retries) throw err;
+    }
+  }
+}
 
 if (form && confirmation) {
   form.addEventListener('submit', async (e) => {
@@ -64,7 +78,7 @@ if (form && confirmation) {
     const body = Object.fromEntries(new FormData(form));
 
     try {
-      const res = await fetch(`${API}/contact`, {
+      const res = await fetchWithRetry(`${API}/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -84,3 +98,6 @@ if (form && confirmation) {
     }
   });
 }
+
+// Wake up the Render server as soon as the page loads so it's ready when the form is submitted
+fetch(`${API}/health`).catch(() => {});
