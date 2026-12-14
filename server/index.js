@@ -9,25 +9,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 const TO_EMAIL = 'Info@cprotectionagency.com';
 
 // ── CORS ─────────────────────────────────────────────────────────────────────
-const ALLOWED_ORIGINS = [
-  'https://cprotectionagency.com',
-  'https://www.cprotectionagency.com',
-  /\.vercel\.app$/,
-  /\.onrender\.com$/,
-  'http://localhost:5500',
-  'http://localhost:3000',
-  'http://127.0.0.1:5500',
-];
-
-app.use(cors({
-  origin(origin, cb) {
-    if (!origin) return cb(null, true); // curl / Postman
-    const ok = ALLOWED_ORIGINS.some(o =>
-      typeof o === 'string' ? o === origin : o.test(origin)
-    );
-    cb(ok ? null : new Error('Not allowed by CORS'));
-  }
-}));
+app.use(cors());
 
 app.use(express.json({ limit: '64kb' }));
 

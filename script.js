@@ -83,15 +83,16 @@ if (form && confirmation) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
       });
-      const json = await res.json();
+      let json = {};
+      try { json = await res.json(); } catch {}
       if (res.ok && json.ok) {
         confirmation.classList.remove('hidden');
         form.reset();
       } else {
-        alert(json.error || 'Something went wrong. Please email Info@cprotectionagency.com directly.');
+        alert(json.error || `Server error (${res.status}). Please email Info@cprotectionagency.com directly.`);
       }
-    } catch {
-      alert('Network error. Please email Info@cprotectionagency.com directly.');
+    } catch (err) {
+      alert(`Could not reach the server. Please email Info@cprotectionagency.com directly.\n\n(${err.message})`);
     } finally {
       btn.textContent = 'Send Message';
       btn.disabled = false;
