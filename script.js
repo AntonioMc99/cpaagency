@@ -78,7 +78,7 @@ if (form && confirmation) {
     const body = Object.fromEntries(new FormData(form));
 
     try {
-      const res = await fetchWithRetry(`${API}/contact`, {
+      const res = await fetchWithRetry(`${API}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),

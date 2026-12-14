@@ -1116,7 +1116,7 @@
       const body = Object.fromEntries(new FormData(document.getElementById('app-form')));
 
       try {
-        const res = await fetch(`${API}/apply`, {
+        const res = await fetch(`${API}/api/apply`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(body),
