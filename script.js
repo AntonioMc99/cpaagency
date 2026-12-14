@@ -35,10 +35,10 @@ if (ham && overlay) {
   });
 }
 
-// ── SERVER URL — swap to your Render URL after deploy ────────────────────────
+// ── SERVER URL ───────────────────────────────────────────────────────────────
 const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
   ? 'http://localhost:3000'
-  : 'https://cpaagency.onrender.com';
+  : '';
 
 // ---- STICKY NAV BACKGROUND ----
 const siteNav = document.querySelector('.site-nav');
