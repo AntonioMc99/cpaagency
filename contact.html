@@ -126,22 +126,40 @@
 
           <form class="contact-form" id="contact-form" autocomplete="off">
             <div class="form-row">
-              <input type="text" name="name" placeholder="Your Name *" required autocomplete="off" />
-              <input type="email" name="email" placeholder="Your Email *" required autocomplete="off" />
+              <div class="form-group">
+                <label for="cf-name">Your Name <span class="req">*</span></label>
+                <input id="cf-name" type="text" name="name" placeholder="Full name" required autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label for="cf-email">Email Address <span class="req">*</span></label>
+                <input id="cf-email" type="email" name="email" placeholder="you@example.com" required autocomplete="off" />
+              </div>
             </div>
-            <input type="tel" name="phone" placeholder="Phone Number" autocomplete="off" />
-            <select name="service">
-              <option value="" disabled selected>Select a Service</option>
-              <option value="escort">Personal Escort</option>
-              <option value="airport">Airport Transportation</option>
-              <option value="date">Date / Couples Experience</option>
-              <option value="detail">Private Detail</option>
-              <option value="bodyguard">Bodyguard</option>
-              <option value="guard">Security Guard</option>
-              <option value="other">Other / Not Sure</option>
-            </select>
-            <input type="text" name="subject" placeholder="Subject" />
-            <textarea name="message" placeholder="Tell us about your needs — ask away! *" required></textarea>
+            <div class="form-group">
+              <label for="cf-phone">Phone Number</label>
+              <input id="cf-phone" type="tel" name="phone" placeholder="214-555-0100" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label for="cf-service">Service Needed</label>
+              <select id="cf-service" name="service">
+                <option value="" disabled selected>Select a service</option>
+                <option value="escort">Protective Escort</option>
+                <option value="airport">Airport Transportation</option>
+                <option value="companion">Companion Security</option>
+                <option value="detail">Executive Protection Detail</option>
+                <option value="bodyguard">Bodyguard / Personal Security</option>
+                <option value="guard">Security Guard</option>
+                <option value="other">Other / Not Sure</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cf-subject">Subject</label>
+              <input id="cf-subject" type="text" name="subject" placeholder="Brief topic" />
+            </div>
+            <div class="form-group">
+              <label for="cf-message">Message <span class="req">*</span></label>
+              <textarea id="cf-message" name="message" placeholder="Tell us what you need — ask away!" required></textarea>
+            </div>
             <button type="submit" class="btn-primary">Send Message</button>
           </form>
           <div id="form-confirmation" class="hidden">

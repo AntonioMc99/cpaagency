@@ -863,6 +863,22 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 1.2rem;
 }
 
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(245,245,245,0.55);
+}
+
+.form-group label .req { color: var(--gold); }
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
